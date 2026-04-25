@@ -1,0 +1,6 @@
+[19.04.2026, 13:58:08] GET /
+[19.04.2026, 13:58:08] GET /style.css
+[19.04.2026, 13:58:09] POST /product/create
+[19.04.2026, 13:58:10] PUT /product/1
+[19.04.2026, 13:58:12] DELETE /product/1
+[19.04.2026, 13:58:13] GET /product/list

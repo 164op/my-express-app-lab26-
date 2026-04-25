@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Product Client</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h2>Product API Client</h2>
+
+    <button onclick="getProducts()">GET /product/list</button>
+    <button onclick="createProduct()">POST /product/create</button>
+    <button onclick="updateProduct()">PUT /product/id</button>
+    <button onclick="deleteProduct()">DELETE /product/id</button>
+
+    <div id="response">Відповідь з'явиться тут...</div>
+
+    <script>
+        const output = document.getElementById('response');
+
+        async function getProducts() {
+            const res = await fetch('/product/list');
+            const data = await res.json();
+            output.textContent = JSON.stringify(data, null, 2);
+        }
+
+        async function createProduct() {
+            const product = {
+                name: 'Ноутбук',
+                category: 'Електроніка',
+                price: 25000
+            };
+            const res = await fetch('/product/create', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(product)
+            });
+            const data = await res.json();
+            output.textContent = JSON.stringify(data, null, 2);
+        }
+
+        async function updateProduct() {
+            const id = 1;
+            const res = await fetch(`/product/${id}`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ price: 20000 })
+            });
+            const data = await res.json();
+            output.textContent = JSON.stringify(data, null, 2);
+        }
+
+        async function deleteProduct() {
+            const id = 1;
+            const res = await fetch(`/product/${id}`, {
+                method: 'DELETE'
+            });
+            const data = await res.json();
+            output.textContent = JSON.stringify(data, null, 2);
+        }
+    </script>
+</body>
+</html>
